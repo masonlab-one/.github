@@ -1,0 +1,22 @@
+name: Documentation
+description: A page is wrong, missing or hard to follow.
+labels: [documentation, 'status: needs triage']
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      placeholder: MasonLab.Vault.Redis, @masonlab/test-shards, golden_grid
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: A link to the page or file.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing
+    validations:
+      required: true

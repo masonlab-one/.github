@@ -1,0 +1,48 @@
+{
+  "labels": {
+    "bug": { "color": "d73a4a", "description": "Something isn't working" },
+    "enhancement": { "color": "a2eeef", "description": "New feature or request" },
+    "documentation": { "color": "0075ca", "description": "Improvements or additions to documentation" },
+    "question": { "color": "d876e3", "description": "Further information is requested" },
+    "status: needs triage": { "color": "fbca04", "description": "Labels and milestone not checked yet" },
+    "status: needs info": { "color": "f9d0c4", "description": "Waiting for an answer from the reporter" },
+    "status: awaiting release": { "color": "c5def5", "description": "Fixed on main, not published yet" },
+    "status: released": { "color": "0e8a16", "description": "Published; the comment says in which version" }
+  },
+  "areaColor": "bfd4f2",
+  "repositories": {
+    "design-tokens": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {
+        "library": {
+          "description": "Token reading, color ramps and output formats",
+          "match": ["MasonLab.DesignTokens", "library", "output format", "ramp", "contrast", "primeuix", "tailwind", "bootstrap", "shadcn", "daisyui", "material3", "mui", "antd", "chakra", "vuetify", "fluent", "mudblazor", "xaml"]
+        },
+        "cli": {
+          "description": "The design-tokens command line tool",
+          "match": ["MasonLab.DesignTokens.Tool", "cli", "command line", "dotnet tool", "design-tokens.json"]
+        },
+        "packaging": {
+          "description": "Installers, container image and package channels",
+          "match": ["packaging", "homebrew", "brew", "winget", "scoop", "apt", "deb", "dnf", "rpm", "apk", "aur", "docker", "ghcr", "container image"]
+        }
+      }
+    },
+    "test-shards": {
+      "releases": [
+        { "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget", "areas": ["dotnet"] },
+        { "workflow": "release-npm.yml", "tagPrefix": "npm-v", "publishJob": "npm", "areas": ["npm"] }
+      ],
+      "areas": {
+        "dotnet": {
+          "description": "The MasonLab.TestShards .NET tool",
+          "match": ["MasonLab.TestShards", "dotnet", ".net", "nuget", "vstest", "xunit", "nunit", "mstest"]
+        },
+        "npm": {
+          "description": "The @masonlab/test-shards npm package",
+          "match": ["@masonlab/test-shards", "npm", "npx", "nx", "node", "vitest", "jest", "playwright"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+name: issue-bot
+# Labels issues and closes them once their fix is published. Each package repository calls this from its own
+# issues.yml; issue-bot/README.md has the file to copy and the rules.
+on:
+  workflow_call:
+permissions: {}
+jobs:
+  issue-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+      actions: read
+    steps:
+      # The bot's own code, never the calling repository's or a pull request's.
+      - uses: actions/checkout@v7
+        with:
+          repository: masonlab-one/.github
+          ref: main
+          sparse-checkout: issue-bot
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node issue-bot/src/main.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
