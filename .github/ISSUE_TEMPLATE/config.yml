@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://docs.masonlab.one
+    about: Guides and reference for every package.
