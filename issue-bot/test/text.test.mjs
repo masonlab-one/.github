@@ -53,3 +53,13 @@ test('matches whole names only, and the longest one', () => {
   assert.deepEqual(areas('design-tokens', 'MasonLab.DesignTokens'), ['library']);
   assert.deepEqual(areas('test-shards', '@masonlab/test-shards'), ['npm']);
 });
+
+test('tells the packages of one family apart', () => {
+  assert.deepEqual(areas('vault', 'MasonLab.Vault.Database.MongoDB.EntityFrameworkCore'), ['mongodb']);
+  assert.deepEqual(areas('vault', 'MasonLab.Vault.Database.Npgsql'), ['database']);
+  assert.deepEqual(areas('vault', 'masonlab-vault-sqlalchemy'), ['python']);
+  assert.deepEqual(areas('problem-details', '@masonlab/ng-problem-details'), ['angular']);
+  assert.deepEqual(areas('problem-details', '@masonlab/problem-details'), ['core']);
+  assert.deepEqual(areas('problem-details', 'masonlab_problem_details_http'), ['dart-http']);
+  assert.deepEqual(areas('dataport', 'MasonLab.DataPort.Excel.Templates'), ['excel']);
+});

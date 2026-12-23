@@ -26,7 +26,19 @@ closes the issue at merge, before the release. Write `Part of #16` when more pul
 
 Each entry in `releases` in [config.json](config.json) names a release workflow, its tag prefix, the job that publishes,
 and the areas it ships. An issue closes on the release of its own area. With no area label it stays open and gets
-`status: needs triage`.
+`status: needs triage`. For pub.dev, the publishing job is `publish / Publish to pub.dev`: the name of the job inside the
+reusable workflow that Dart provides.
+
+## Releases that go on after publishing
+
+The bot runs when the whole release workflow has finished. If slow jobs follow the publishing job, such as macOS builds,
+let the release start the bot itself:
+
+1. Give `workflow_dispatch` in `issues.yml` an input named `run`.
+2. Add a job to the release workflow that needs the publishing job, with `actions: write` and `continue-on-error: true`,
+   and runs `gh workflow run issues.yml --repo "$GITHUB_REPOSITORY" --ref main -f run="$GITHUB_RUN_ID"`.
+
+The bot still runs at the end, and skips the issues that are already closed. design-tokens has both parts.
 
 ## Adding a repository
 

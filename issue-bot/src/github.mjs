@@ -44,6 +44,7 @@ export class GitHub {
   comments = (number) => this.list(`/issues/${number}/comments`);
   comment = (number, body) => this.request('POST', `/issues/${number}/comments`, { body });
   pullRequestsOf = (sha) => this.list(`/commits/${sha}/pulls`);
+  run = (id) => this.request('GET', `/actions/runs/${id}`);
   runJobs = (runId) => this.list(`/actions/runs/${runId}/jobs`, 'jobs');
   milestones = () => this.list('/milestones?state=all');
   closeMilestone = (number) => this.request('PATCH', `/milestones/${number}`, { state: 'closed' });
