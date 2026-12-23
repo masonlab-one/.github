@@ -121,9 +121,10 @@ export class IssueBot {
   /** A release workflow finished: closes the issues whose fix it published. */
   async published(run) {
     const file = run.path.split('@')[0].split('/').at(-1);
-    const release = this.config.releases.find((entry) => entry.workflow === file);
     const tag = run.head_branch;
-    if (!release || run.event !== 'push' || !tag?.startsWith(release.tagPrefix)) return;
+    if (run.event !== 'push' || !tag) return;
+    const release = this.config.releases.find((entry) => entry.workflow === file && tag.startsWith(entry.tagPrefix));
+    if (!release) return;
     // The publish job decides, not the whole run: a channel that failed later doesn't unpublish the package.
     const jobs = await this.github.runJobs(run.id);
     if (jobs.find((job) => job.name === release.publishJob)?.conclusion !== 'success') {

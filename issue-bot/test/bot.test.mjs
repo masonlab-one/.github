@@ -188,3 +188,18 @@ test('ignores Dependabot, pull request numbers and issues that do not exist', as
   assert.deepEqual(github.labelsOn(5), ['bug']);
   assert.deepEqual(github.labelsOn(6), []);
 });
+
+test('one workflow can release several packages, told apart by their tags', async () => {
+  const github = new FakeGitHub({
+    issues: [
+      { number: 1, labels: ['area: dart'] },
+      { number: 2, labels: ['area: dart-dio'] },
+    ],
+    tags: { 'masonlab_problem_details_dio-v0.2.0': ['abc'] },
+    jobs: succeeded('publish / Publish to pub.dev'),
+  });
+  await bot(github, 'problem-details').handle('push', push('abc', 'For #1, #2'));
+  await bot(github, 'problem-details').handle('workflow_run', run('masonlab_problem_details_dio-v0.2.0', 'release-dart.yml'));
+  assert.equal(github.store.get(1).state, 'open');
+  assert.equal(github.store.get(2).state, 'closed');
+});

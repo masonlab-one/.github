@@ -11,6 +11,31 @@
   },
   "areaColor": "bfd4f2",
   "repositories": {
+    "commandline": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {}
+    },
+    "dataport": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {
+        "core": {
+          "description": "The dependency-free MasonLab.DataPort core",
+          "match": ["MasonLab.DataPort"]
+        },
+        "csv": {
+          "description": "CSV reading and writing",
+          "match": ["MasonLab.DataPort.Csv", "csv"]
+        },
+        "excel": {
+          "description": "Excel files and Excel templates",
+          "match": ["MasonLab.DataPort.Excel", "MasonLab.DataPort.Excel.Templates", "excel", "xlsx"]
+        },
+        "pdf": {
+          "description": "PDF export",
+          "match": ["MasonLab.DataPort.Pdf", "pdf"]
+        }
+      }
+    },
     "design-tokens": {
       "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
       "areas": {
@@ -28,6 +53,136 @@
         }
       }
     },
+    "fbr-invoicing": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {
+        "sdk": {
+          "description": "The FBR Digital Invoicing client",
+          "match": ["MasonLab.Fbr.DigitalInvoicing", "sdk"]
+        },
+        "qr": {
+          "description": "QR codes on invoices",
+          "match": ["MasonLab.Fbr.DigitalInvoicing.Qr", "qr", "qr code"]
+        },
+        "testing": {
+          "description": "The fake FBR server for tests",
+          "match": ["MasonLab.Fbr.DigitalInvoicing.Testing"]
+        }
+      }
+    },
+    "globalization": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {}
+    },
+    "golden-grid": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "publish / Publish to pub.dev" }],
+      "areas": {}
+    },
+    "json-tagged-unions": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {
+        "core": {
+          "description": "The converters and attributes",
+          "match": ["MasonLab.Json.TaggedUnions"]
+        },
+        "generators": {
+          "description": "The source generator",
+          "match": ["MasonLab.Json.TaggedUnions.Generators", "source generator", "generator", "generators"]
+        },
+        "openapi": {
+          "description": "OpenAPI schemas for tagged unions",
+          "match": ["MasonLab.Json.TaggedUnions.OpenApi", "openapi", "swagger"]
+        }
+      }
+    },
+    "ng-form-drafts": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "npm" }],
+      "areas": {}
+    },
+    "postgres-search": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {}
+    },
+    "problem-details": {
+      "releases": [
+        { "workflow": "release.yml", "tagPrefix": "v", "publishJob": "npm", "areas": ["angular"] },
+        { "workflow": "release-core.yml", "tagPrefix": "core-v", "publishJob": "npm", "areas": ["core"] },
+        {
+          "workflow": "release-dart.yml",
+          "tagPrefix": "masonlab_problem_details-v",
+          "publishJob": "publish / Publish to pub.dev",
+          "areas": ["dart"]
+        },
+        {
+          "workflow": "release-dart.yml",
+          "tagPrefix": "masonlab_problem_details_http-v",
+          "publishJob": "publish / Publish to pub.dev",
+          "areas": ["dart-http"]
+        },
+        {
+          "workflow": "release-dart.yml",
+          "tagPrefix": "masonlab_problem_details_dio-v",
+          "publishJob": "publish / Publish to pub.dev",
+          "areas": ["dart-dio"]
+        }
+      ],
+      "areas": {
+        "angular": {
+          "description": "The @masonlab/ng-problem-details npm package",
+          "match": ["@masonlab/ng-problem-details", "ng-problem-details", "angular"]
+        },
+        "core": {
+          "description": "The framework-free @masonlab/problem-details npm package",
+          "match": ["@masonlab/problem-details"]
+        },
+        "dart": {
+          "description": "The masonlab_problem_details Dart package",
+          "match": ["masonlab_problem_details", "dart", "flutter"]
+        },
+        "dart-http": {
+          "description": "The masonlab_problem_details_http Dart package",
+          "match": ["masonlab_problem_details_http", "package:http"]
+        },
+        "dart-dio": {
+          "description": "The masonlab_problem_details_dio Dart package",
+          "match": ["masonlab_problem_details_dio", "dio"]
+        }
+      }
+    },
+    "shared-kernel": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {
+        "core": {
+          "description": "Base entities, events and interfaces",
+          "match": ["MasonLab.SharedKernel"]
+        },
+        "ef-core": {
+          "description": "The Entity Framework Core integration",
+          "match": ["MasonLab.SharedKernel.EntityFrameworkCore", "ef core", "entity framework", "dbcontext"]
+        }
+      }
+    },
+    "standins": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {}
+    },
+    "subscriptions": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {
+        "engine": {
+          "description": "Plans, subscriptions, invoices and payments",
+          "match": ["MasonLab.Subscriptions", "engine"]
+        },
+        "ef-core": {
+          "description": "The Entity Framework Core store",
+          "match": ["MasonLab.Subscriptions.EntityFrameworkCore", "ef core", "entity framework", "dbcontext"]
+        },
+        "polar": {
+          "description": "The Polar payment provider",
+          "match": ["MasonLab.Subscriptions.Polar", "polar"]
+        }
+      }
+    },
     "test-shards": {
       "releases": [
         { "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget", "areas": ["dotnet"] },
@@ -41,6 +196,44 @@
         "npm": {
           "description": "The @masonlab/test-shards npm package",
           "match": ["@masonlab/test-shards", "npm", "npx", "nx", "node", "vitest", "jest", "playwright"]
+        }
+      }
+    },
+    "vault": {
+      "releases": [
+        {
+          "workflow": "release.yml",
+          "tagPrefix": "v",
+          "publishJob": "nuget",
+          "areas": ["database", "mongodb", "rabbitmq", "redis"]
+        },
+        { "workflow": "release-npm.yml", "tagPrefix": "npm-v", "publishJob": "npm", "areas": ["node"] },
+        { "workflow": "release-pypi.yml", "tagPrefix": "py-v", "publishJob": "publish", "areas": ["python"] }
+      ],
+      "areas": {
+        "database": {
+          "description": "The .NET SQL database packages",
+          "match": ["MasonLab.Vault.Database", "MasonLab.Vault.Database.Npgsql", "MasonLab.Vault.Database.SqlClient", "MasonLab.Vault.Database.MySqlConnector", "MasonLab.Vault.Database.Oracle", "MasonLab.Vault.Database.EntityFrameworkCore", "npgsql", "sqlclient", "sql server", "mysqlconnector", "oracle"]
+        },
+        "mongodb": {
+          "description": "The .NET MongoDB packages",
+          "match": ["MasonLab.Vault.Database.MongoDB", "MasonLab.Vault.Database.MongoDB.EntityFrameworkCore", "mongodb", "mongo"]
+        },
+        "rabbitmq": {
+          "description": "The .NET RabbitMQ package",
+          "match": ["MasonLab.Vault.RabbitMQ", "rabbitmq"]
+        },
+        "redis": {
+          "description": "The .NET Redis package",
+          "match": ["MasonLab.Vault.Redis", "redis"]
+        },
+        "node": {
+          "description": "The @masonlab/vault npm package",
+          "match": ["@masonlab/vault", "node", "node.js", "npm", "mysql2"]
+        },
+        "python": {
+          "description": "The Python package",
+          "match": ["masonlab-vault-sqlalchemy", "python", "pypi", "sqlalchemy", "asyncio"]
         }
       }
     }

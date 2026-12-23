@@ -26,7 +26,8 @@ closes the issue at merge, before the release. Write `Part of #16` when more pul
 
 Each entry in `releases` in [config.json](config.json) names a release workflow, its tag prefix, the job that publishes,
 and the areas it ships. An issue closes on the release of its own area. With no area label it stays open and gets
-`status: needs triage`.
+`status: needs triage`. For pub.dev, the publishing job is `publish / Publish to pub.dev`: the name of the job inside the
+reusable workflow that Dart provides.
 
 ## Adding a repository
 
