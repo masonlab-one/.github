@@ -1,6 +1,6 @@
 /** An in-memory repository with the methods of GitHub in src/github.mjs that the bot uses. */
 export class FakeGitHub {
-  constructor({ issues = [], labels = [], pullRequests = {}, jobs = [], milestones = [], tags = {} } = {}) {
+  constructor({ issues = [], labels = [], pullRequests = {}, jobs = [], milestones = [], tags = {}, runs = {} } = {}) {
     this.store = new Map(
       issues.map((issue) => [
         issue.number,
@@ -10,6 +10,7 @@ export class FakeGitHub {
     this.labelNames = new Set(labels);
     this.pullRequests = pullRequests;
     this.jobs = jobs;
+    this.runs = runs;
     this.milestoneList = milestones;
     this.tags = tags;
   }
@@ -43,6 +44,7 @@ export class FakeGitHub {
   comment = async (number, body) =>
     void this.store.get(number).comments.push({ user: { login: 'github-actions[bot]' }, body });
   pullRequestsOf = async (sha) => this.pullRequests[sha] ?? [];
+  run = async (id) => this.runs[id];
   runJobs = async () => this.jobs;
   milestones = async () =>
     this.milestoneList.map((milestone) => ({

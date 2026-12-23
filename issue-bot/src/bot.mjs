@@ -34,7 +34,12 @@ export class IssueBot {
       await this.merged(payload.commits);
     }
     if (event === 'workflow_run') await this.published(payload.workflow_run);
-    if (event === 'workflow_dispatch') await this.labelUnlabeled();
+    if (event === 'workflow_dispatch') {
+      // A release workflow that goes on after publishing passes its run, so that issues don't wait for the rest of it.
+      const runId = payload.inputs?.run;
+      if (runId) await this.published(await this.github.run(runId));
+      else await this.labelUnlabeled();
+    }
   }
 
   /** Creates the labels the repository is missing. Labels that exist keep their color and description. */
@@ -118,7 +123,7 @@ export class IssueBot {
     await this.removeLabels(issue, [needsTriage, needsInfo, released]);
   }
 
-  /** A release workflow finished: closes the issues whose fix it published. */
+  /** A release workflow published or finished: closes the issues whose fix it published. */
   async published(run) {
     const file = run.path.split('@')[0].split('/').at(-1);
     const tag = run.head_branch;
