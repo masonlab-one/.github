@@ -25,16 +25,29 @@ export function formAnswer(body, heading) {
   return answer === '_No response_' ? '' : answer;
 }
 
-const typePatterns = [
+// The first match wins. "scope: add x" reads like "add x".
+const scope = String.raw`^(?:[\w@/.# -]{1,30}: )?`;
+const titlePatterns = [
   ['documentation', /^docs?\b|\b(documentation|readme|typo)\b/i],
   ['question', /^(how (do|can|to)|is (it|there)|can (i|we)|question)\b|\?$/i],
-  ['bug', /^(bug|fix)\b|\b(crash(es)?|throws?|exceptions?|errors?|fails?|broken|regression|wrong|does(n't| not) work)\b/i],
-  ['enhancement', /^(feat(ure)?|add|support|allow)\b|\b(option (for|to)|feature request|support for)\b/i],
+  ['bug', /^(bug|fix)\b|\b(crash(es)?|throws?|fails?|broken|regression|hangs|deadlocks?|leaks?|no longer|(does(n't| not)|is(n't| not)) work(ing)?)\b/i],
+  ['enhancement', new RegExp(String.raw`${scope}(feat(ure)?|add|support|allow|let|provide|introduce|implement)\b`, 'i')],
+  ['bug', /\b(exceptions?|errors?|wrong(ly)?|incorrect(ly)?|unexpected(ly)?)\b/i],
+  ['enhancement', /\b(options? (for|to)|feature request|support for|ability to)\b/i],
+];
+// The headings of an issue written without a form. A bug report can also have a "Why", so its headings go first.
+const headingPatterns = [
+  ['bug', /^((steps|how) to )?reproduc|^(actual|expected)\b|^stack trace\b/i],
+  ['enhancement', /^(why|motivation|use case|proposal|proposed (api|solution|change)|feature request)\b/i],
 ];
 
-/** The type label a title points to, or undefined when it doesn't say. */
-export function typeOf(title) {
-  return typePatterns.find(([, pattern]) => pattern.test(title.trim()))?.[0];
+/** The type label an issue points to, by its title and then its headings, or undefined when neither says. */
+export function typeOf({ title, body }) {
+  const text = (body ?? '').replace(/```[\s\S]*?```/g, '');
+  const headings = [...text.matchAll(/^#{1,6}\s+(.+)$/gm)].map(([, heading]) => heading);
+  const byTitle = titlePatterns.find(([, pattern]) => pattern.test(title.trim()));
+  const byHeading = headingPatterns.find(([, pattern]) => headings.some((heading) => pattern.test(heading)));
+  return (byTitle ?? byHeading)?.[0];
 }
 
 /**
@@ -53,10 +66,10 @@ export function areasOf(issue, areas = {}) {
 function matches(text, areas) {
   const hits = Object.entries(areas).flatMap(([area, { match }]) =>
     match.flatMap((term) => {
-      // Not inside a longer name: "nx" is not in "nginx", MasonLab.Vault is not MasonLab.VaultX.
+      // A plural counts. Not inside a longer name: "nx" is not in "nginx", MasonLab.Vault is not MasonLab.VaultX.
       const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const pattern = new RegExp(String.raw`(?<![\w@/])${escaped}(?![\w])`, 'gi');
-      return [...text.matchAll(pattern)].map(({ index }) => ({ area, start: index, end: index + term.length }));
+      const pattern = new RegExp(String.raw`(?<![\w@/])${escaped}s?(?!\w)`, 'gi');
+      return [...text.matchAll(pattern)].map((hit) => ({ area, start: hit.index, end: hit.index + hit[0].length }));
     }),
   );
   // MasonLab.DesignTokens.Tool names the tool, not also the MasonLab.DesignTokens library inside its name.

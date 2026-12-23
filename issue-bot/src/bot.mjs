@@ -70,7 +70,7 @@ export class IssueBot {
   async triage(issue) {
     const current = namesOf(issue);
     const labels = [needsTriage];
-    if (!current.some((name) => types.includes(name))) labels.push(typeOf(issue.title));
+    if (!current.some((name) => types.includes(name))) labels.push(typeOf(issue));
     if (!current.some((name) => name.startsWith('area: '))) {
       labels.push(...areasOf(issue, this.config.areas).map((area) => `area: ${area}`));
     }

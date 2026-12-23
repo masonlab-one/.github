@@ -20,19 +20,19 @@
       "areas": {
         "core": {
           "description": "The dependency-free MasonLab.DataPort core",
-          "match": ["MasonLab.DataPort"]
+          "match": ["MasonLab.DataPort", "ImportCheck", "ImportColumn", "ImportLimits", "ImportTemplate", "ExportColumn", "ExportDocument", "TableImporter", "TableExporter", "TemplateExporter", "CellParser", "FormulaGuard", "IImportRowValidator", "ITableReader", "ITableWriter", "row validation"]
         },
         "csv": {
           "description": "CSV reading and writing",
-          "match": ["MasonLab.DataPort.Csv", "csv"]
+          "match": ["MasonLab.DataPort.Csv", "csv", "CsvTableReader", "CsvTableWriter", "CsvTemplateWriter", "delimiter"]
         },
         "excel": {
           "description": "Excel files and Excel templates",
-          "match": ["MasonLab.DataPort.Excel", "MasonLab.DataPort.Excel.Templates", "excel", "xlsx"]
+          "match": ["MasonLab.DataPort.Excel", "MasonLab.DataPort.Excel.Templates", "excel", "xlsx", "XlsxTableReader", "XlsxTableWriter", "XlsxTemplateWriter", "spreadsheet", "workbook", "worksheet"]
         },
         "pdf": {
           "description": "PDF export",
-          "match": ["MasonLab.DataPort.Pdf", "pdf"]
+          "match": ["MasonLab.DataPort.Pdf", "pdf", "PdfTableWriter", "PdfReportOptions"]
         }
       }
     },
@@ -41,15 +41,15 @@
       "areas": {
         "library": {
           "description": "Token reading, color ramps and output formats",
-          "match": ["MasonLab.DesignTokens", "library", "output format", "ramp", "contrast", "primeuix", "tailwind", "bootstrap", "shadcn", "daisyui", "material3", "mui", "antd", "chakra", "vuetify", "fluent", "mudblazor", "xaml"]
+          "match": ["MasonLab.DesignTokens", "library", "output format", "ramp", "contrast", "primeuix", "tailwind", "bootstrap", "shadcn", "daisyui", "material3", "mui", "antd", "chakra", "vuetify", "fluent", "mudblazor", "xaml", "minContrast", "preset", "alias", "palette", "dark mode", "color scheme", "css", "scss", "dart", "flutter", "typescript", "csharp", "c#", "android", "ios", "ios-colorset", "maui", "wpf", "winui", "avalonia", "TokenSet", "TokenBuild", "ColorRamp", "ColorContrast", "OutputFormat", "ThemeRole"]
         },
         "cli": {
           "description": "The design-tokens command line tool",
-          "match": ["MasonLab.DesignTokens.Tool", "cli", "command line", "dotnet tool", "design-tokens.json"]
+          "match": ["MasonLab.DesignTokens.Tool", "cli", "command line", "dotnet tool", "design-tokens.json", "--save-config", "--dry-run", "--role", "exit code"]
         },
         "packaging": {
           "description": "Installers, container image and package channels",
-          "match": ["packaging", "homebrew", "brew", "winget", "scoop", "apt", "deb", "dnf", "rpm", "apk", "aur", "docker", "ghcr", "container image"]
+          "match": ["packaging", "homebrew", "brew", "winget", "scoop", "apt", "deb", "dnf", "rpm", "apk", "aur", "docker", "ghcr", "container image", "installer", "linux-repo", "sha256sums"]
         }
       }
     },
@@ -58,15 +58,15 @@
       "areas": {
         "sdk": {
           "description": "The FBR Digital Invoicing client",
-          "match": ["MasonLab.Fbr.DigitalInvoicing", "sdk"]
+          "match": ["MasonLab.Fbr.DigitalInvoicing", "sdk", "IFbrDiClient", "FbrDiClient", "FbrDiOptions", "FbrInvoice", "FbrInvoiceItem", "FbrInvoiceValidator", "FbrResult", "FbrErrorCodes", "IFbrTokenProvider", "sandbox", "hs code", "sale type", "sro", "reference data"]
         },
         "qr": {
           "description": "QR codes on invoices",
-          "match": ["MasonLab.Fbr.DigitalInvoicing.Qr", "qr", "qr code"]
+          "match": ["MasonLab.Fbr.DigitalInvoicing.Qr", "qr", "qr code", "FbrQrCode"]
         },
         "testing": {
           "description": "The fake FBR server for tests",
-          "match": ["MasonLab.Fbr.DigitalInvoicing.Testing"]
+          "match": ["MasonLab.Fbr.DigitalInvoicing.Testing", "FakeFbrServer", "fake server"]
         }
       }
     },
@@ -83,11 +83,11 @@
       "areas": {
         "core": {
           "description": "The converters and attributes",
-          "match": ["MasonLab.Json.TaggedUnions"]
+          "match": ["MasonLab.Json.TaggedUnions", "JsonTaggedUnionConverter", "JsonUnionCase", "JsonUnionCaseAttribute", "JsonUnionTag", "JsonUnionTagAttribute", "JsonUnionTagClassifier", "JsonUnionTagMap", "converter", "discriminator"]
         },
         "generators": {
           "description": "The source generator",
-          "match": ["MasonLab.Json.TaggedUnions.Generators", "source generator", "generator", "generators"]
+          "match": ["MasonLab.Json.TaggedUnions.Generators", "source generator", "generator", "generators", "analyzer", "diagnostic", "aot", "source generation", "MLJU001", "MLJU002", "MLJU003", "MLJU004", "MLJU005", "MLJU006", "MLJU007", "MLJU008", "MLJU009", "MLJU100"]
         },
         "openapi": {
           "description": "OpenAPI schemas for tagged unions",
@@ -129,23 +129,23 @@
       "areas": {
         "angular": {
           "description": "The @masonlab/ng-problem-details npm package",
-          "match": ["@masonlab/ng-problem-details", "ng-problem-details", "angular"]
+          "match": ["@masonlab/ng-problem-details", "ng-problem-details", "angular", "applyProblemToForm", "problemDetailsInterceptor"]
         },
         "core": {
           "description": "The framework-free @masonlab/problem-details npm package",
-          "match": ["@masonlab/problem-details"]
+          "match": ["@masonlab/problem-details", "createProblemFetch", "ProblemFetchOptions", "react", "vue", "svelte"]
         },
         "dart": {
           "description": "The masonlab_problem_details Dart package",
-          "match": ["masonlab_problem_details", "dart", "flutter"]
+          "match": ["masonlab_problem_details", "dart", "flutter", "ProblemException"]
         },
         "dart-http": {
           "description": "The masonlab_problem_details_http Dart package",
-          "match": ["masonlab_problem_details_http", "package:http"]
+          "match": ["masonlab_problem_details_http", "package:http", "ProblemClient", "readStreamedProblem"]
         },
         "dart-dio": {
           "description": "The masonlab_problem_details_dio Dart package",
-          "match": ["masonlab_problem_details_dio", "dio"]
+          "match": ["masonlab_problem_details_dio", "dio", "DioException", "problemFromDio", "ProblemInterceptor"]
         }
       }
     },
@@ -154,11 +154,11 @@
       "areas": {
         "core": {
           "description": "Base entities, events and interfaces",
-          "match": ["MasonLab.SharedKernel"]
+          "match": ["MasonLab.SharedKernel", "BaseEntity", "AggregateEntity", "AuditableEntity", "BaseAuditableEntity", "IAppendOnly", "IAuditableEntity", "IDomainEvent", "IInlineDomainEvent", "IHasDomainEvents", "HasDomainEventsBase", "aggregate root", "domain event"]
         },
         "ef-core": {
           "description": "The Entity Framework Core integration",
-          "match": ["MasonLab.SharedKernel.EntityFrameworkCore", "ef core", "entity framework", "dbcontext"]
+          "match": ["MasonLab.SharedKernel.EntityFrameworkCore", "ef core", "entity framework", "dbcontext", "efcore", "interceptor", "AppendOnlyInterceptor", "AuditableSaveChangesInterceptor", "DomainEventDispatchInterceptor", "IDomainEventDispatcher"]
         }
       }
     },
@@ -171,11 +171,11 @@
       "areas": {
         "engine": {
           "description": "Plans, subscriptions, invoices and payments",
-          "match": ["MasonLab.Subscriptions", "engine"]
+          "match": ["MasonLab.Subscriptions", "engine", "MasonLab.Subscriptions.Application", "MasonLab.Subscriptions.Domain", "IPaymentProvider", "IPaymentCheckout", "IPaymentRefunds", "invoice", "trial", "renewal", "entitlement", "plan change", "manual billing", "cancellation"]
         },
         "ef-core": {
           "description": "The Entity Framework Core store",
-          "match": ["MasonLab.Subscriptions.EntityFrameworkCore", "ef core", "entity framework", "dbcontext"]
+          "match": ["MasonLab.Subscriptions.EntityFrameworkCore", "ef core", "entity framework", "dbcontext", "efcore"]
         },
         "polar": {
           "description": "The Polar payment provider",
@@ -191,11 +191,11 @@
       "areas": {
         "dotnet": {
           "description": "The MasonLab.TestShards .NET tool",
-          "match": ["MasonLab.TestShards", "dotnet", ".net", "nuget", "vstest", "xunit", "nunit", "mstest"]
+          "match": ["MasonLab.TestShards", "dotnet", ".net", "nuget", "vstest", "xunit", "nunit", "mstest", "csproj", "trx"]
         },
         "npm": {
           "description": "The @masonlab/test-shards npm package",
-          "match": ["@masonlab/test-shards", "npm", "npx", "nx", "node", "vitest", "jest", "playwright"]
+          "match": ["@masonlab/test-shards", "npm", "npx", "nx", "node", "vitest", "jest", "playwright", "typescript", "javascript", "angular", "package.json", "planShards", "shardFiles", "playwrightShard", "learnTimings", "discoverFiles"]
         }
       }
     },
@@ -213,7 +213,7 @@
       "areas": {
         "database": {
           "description": "The .NET SQL database packages",
-          "match": ["MasonLab.Vault.Database", "MasonLab.Vault.Database.Npgsql", "MasonLab.Vault.Database.SqlClient", "MasonLab.Vault.Database.MySqlConnector", "MasonLab.Vault.Database.Oracle", "MasonLab.Vault.Database.EntityFrameworkCore", "npgsql", "sqlclient", "sql server", "mysqlconnector", "oracle"]
+          "match": ["MasonLab.Vault.Database", "MasonLab.Vault.Database.Npgsql", "MasonLab.Vault.Database.SqlClient", "MasonLab.Vault.Database.MySqlConnector", "MasonLab.Vault.Database.Oracle", "MasonLab.Vault.Database.EntityFrameworkCore", "npgsql", "sqlclient", "sql server", "mysqlconnector", "oracle", "VaultNpgsqlDataSource", "VaultMySqlDataSource", "VaultSqlClient", "VaultOracle", "VaultDbDataSource", "VaultCredentialsInterceptor"]
         },
         "mongodb": {
           "description": "The .NET MongoDB packages",
@@ -229,11 +229,11 @@
         },
         "node": {
           "description": "The @masonlab/vault npm package",
-          "match": ["@masonlab/vault", "node", "node.js", "npm", "mysql2"]
+          "match": ["@masonlab/vault", "node", "node.js", "npm", "mysql2", "typescript", "javascript", "withVaultCredentials", "node-postgres", "prisma", "drizzle"]
         },
         "python": {
           "description": "The Python package",
-          "match": ["masonlab-vault-sqlalchemy", "python", "pypi", "sqlalchemy", "asyncio"]
+          "match": ["masonlab-vault-sqlalchemy", "python", "pypi", "sqlalchemy", "asyncio", "use_vault_credentials", "AsyncVaultDatabaseCredentialProvider", "psycopg", "asyncpg", "pymysql", "aiomysql"]
         }
       }
     }
