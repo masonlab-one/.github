@@ -30,12 +30,27 @@ test('reads an issue form answer', () => {
   assert.equal(formAnswer(null, 'Package'), '');
 });
 
-test('reads the type from a title, or says nothing', () => {
-  assert.equal(typeOf('primeuix: option for the module the preset imports from'), 'enhancement');
-  assert.equal(typeOf('plan throws on an empty folder'), 'bug');
-  assert.equal(typeOf('README: wrong package name'), 'documentation');
-  assert.equal(typeOf('How do I pin a project to one shard?'), 'question');
-  assert.equal(typeOf('npm: plan whole Nx projects per shard (--runner nx)'), undefined);
+test('reads the type from a title', () => {
+  const type = (title) => typeOf({ title, body: null });
+  assert.equal(type('primeuix: option for the module the preset imports from'), 'enhancement');
+  assert.equal(type('plan throws on an empty folder'), 'bug');
+  assert.equal(type('README: wrong package name'), 'documentation');
+  assert.equal(type('How do I pin a project to one shard?'), 'question');
+  assert.equal(type('npm: support Node 26'), 'enhancement');
+  assert.equal(type('Support validation errors in arrays'), 'enhancement');
+  assert.equal(type('Support for arrays is broken'), 'bug');
+  assert.equal(type('Wrong status in the error text'), 'bug');
+  assert.equal(type('dart: output that passes dart format unchanged'), undefined);
+});
+
+test('reads the type from the headings when the title does not say', () => {
+  const type = (body, title = 'dart: output that passes dart format unchanged') => typeOf({ title, body });
+  assert.equal(type('## What\r\n\r\nText\r\n\r\n## Why\r\n\r\nText'), 'enhancement');
+  assert.equal(type('Text\n\n### Reproduce\n\nText'), 'bug');
+  assert.equal(type('## Why\n\n## Steps to reproduce'), 'bug');
+  assert.equal(type('## Reproduce', 'Add an index'), 'enhancement');
+  assert.equal(type('```sh\n# reproduce\n```'), undefined);
+  assert.equal(type('Why not?'), undefined);
 });
 
 test('reads the area from the package, then the title, then the text', () => {
@@ -52,6 +67,15 @@ test('matches whole names only, and the longest one', () => {
   assert.deepEqual(areas('design-tokens', 'MasonLab.DesignTokens.Tool'), ['cli']);
   assert.deepEqual(areas('design-tokens', 'MasonLab.DesignTokens'), ['library']);
   assert.deepEqual(areas('test-shards', '@masonlab/test-shards'), ['npm']);
+});
+
+test('knows the outputs, plurals and public types', () => {
+  assert.deepEqual(areas('design-tokens', 'dart: output that passes dart format unchanged'), ['library']);
+  assert.deepEqual(areas('design-tokens', 'Merge nested presets'), ['library']);
+  assert.deepEqual(areas('fbr-invoicing', 'FakeFbrServer ignores the token'), ['testing']);
+  assert.deepEqual(areas('json-tagged-unions', 'MLJU003 on a nested union'), ['generators']);
+  assert.deepEqual(areas('problem-details', 'createProblemFetch drops the headers'), ['core']);
+  assert.deepEqual(areas('vault', 'Renew a PostgreSQL login early'), []);
 });
 
 test('tells the packages of one family apart', () => {

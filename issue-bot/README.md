@@ -8,7 +8,7 @@ own token.
 
 | When | What happens |
 | --- | --- |
-| An issue is opened | Adds `status: needs triage`, the type (from the form or the title) and the area (from the package, title or text) |
+| An issue is opened | Adds `status: needs triage`, the type (from the form, the title or the headings) and the area (from the package, title or text) |
 | It gets a milestone | Removes `status: needs triage` |
 | The reporter comments | Removes `status: needs info` |
 | A fix reaches `main` | Comments the commit and adds `status: awaiting release`. The issue stays open |
