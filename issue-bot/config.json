@@ -11,6 +11,14 @@
   },
   "areaColor": "bfd4f2",
   "repositories": {
+    "admob-verification": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {}
+    },
+    "app-links": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {}
+    },
     "commandline": {
       "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
       "areas": {}
@@ -52,6 +60,10 @@
           "match": ["packaging", "homebrew", "brew", "winget", "scoop", "apt", "deb", "dnf", "rpm", "apk", "aur", "docker", "ghcr", "container image", "installer", "linux-repo", "sha256sums"]
         }
       }
+    },
+    "domain-verification": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {}
     },
     "fbr-invoicing": {
       "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
