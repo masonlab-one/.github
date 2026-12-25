@@ -111,6 +111,10 @@
       "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "npm" }],
       "areas": {}
     },
+    "oauth-redirect-uris": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {}
+    },
     "postgres-search": {
       "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
       "areas": {}
