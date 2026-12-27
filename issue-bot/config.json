@@ -107,11 +107,36 @@
         }
       }
     },
+    "lookups": {
+      "releases": [
+        { "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget", "areas": ["dotnet"] },
+        { "workflow": "release-core.yml", "tagPrefix": "core-v", "publishJob": "npm", "areas": ["core"] },
+        { "workflow": "release-npm.yml", "tagPrefix": "npm-v", "publishJob": "npm", "areas": ["angular"] }
+      ],
+      "areas": {
+        "dotnet": {
+          "description": "The MasonLab.Lookups and MasonLab.Lookups.AspNetCore NuGet packages",
+          "match": ["MasonLab.Lookups", "MasonLab.Lookups.AspNetCore", "AddLookups", "MapLookups", "MapScopedLookups", "AddLookupKeys", "ILookupProvider", "IScopedLookupProvider", "ILookupScope", "HybridCache", "etag", "304", ".net", "c#", "asp.net"]
+        },
+        "core": {
+          "description": "The framework-free @masonlab/lookups npm package",
+          "match": ["@masonlab/lookups", "LookupClient", "ScopedLookupClient", "fetchTransport", "lookupLabel", "lookupOptions", "react", "vue", "svelte", "axios"]
+        },
+        "angular": {
+          "description": "The @masonlab/ng-lookups npm package",
+          "match": ["@masonlab/ng-lookups", "ng-lookups", "angular", "LookupStore", "ScopedLookupStore", "httpClientTransport", "signal"]
+        }
+      }
+    },
     "ng-form-drafts": {
       "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "npm" }],
       "areas": {}
     },
     "oauth-redirect-uris": {
+      "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
+      "areas": {}
+    },
+    "openapi": {
       "releases": [{ "workflow": "release.yml", "tagPrefix": "v", "publishJob": "nuget" }],
       "areas": {}
     },
