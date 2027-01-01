@@ -1,0 +1,23 @@
+name: Release check
+description: Fails a release before anything is built or published when its tag, branch, changelog or GitHub release is wrong.
+inputs:
+  prefix:
+    description: What the release's tags start with, such as v or npm-v.
+    default: v
+  format:
+    description: How versions are written. semver is 1.2.0-preview.1 and 1.2.0-rc.1. python is 1.2.0b1 and 1.2.0rc1.
+    default: semver
+  changelog:
+    description: Path of the changelog that must have a section for the version.
+    default: CHANGELOG.md
+  token:
+    description: Token that reads the GitHub release of the tag. Needs contents read.
+    default: ${{ github.token }}
+outputs:
+  version:
+    description: The tag without its prefix.
+  prerelease:
+    description: '"true" for a preview or release candidate, "false" for a final release.'
+runs:
+  using: node24
+  main: src/main.mjs

@@ -12,8 +12,11 @@ own token.
 | It gets a milestone | Removes `status: needs triage` |
 | The reporter comments | Removes `status: needs info` |
 | A fix reaches `main` | Comments the commit and adds `status: awaiting release`. The issue stays open |
-| The package is published | Comments the version, adds `status: released`, sets the milestone of that version if there is one, and closes the issue |
+| The final version is published | Comments the version, adds `status: released`, sets the milestone of that version if there is one, and closes the issue |
 | It is reopened | Goes back to `status: needs triage` |
+
+A preview or release candidate (`1.2.0-preview.1`, `1.2.0-rc.1`, or `1.2.0b1` and `1.2.0rc1` for Python) closes nothing.
+The issue waits for the final release, because most people don't install pre-releases.
 
 It never removes a type or area label, never creates a milestone and never closes an issue for being quiet.
 

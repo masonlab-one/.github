@@ -1,4 +1,4 @@
-import { areasOf, fixedIssues, typeOf } from './text.mjs';
+import { areasOf, fixedIssues, isPrerelease, typeOf } from './text.mjs';
 
 const types = ['bug', 'enhancement', 'documentation', 'question'];
 const needsTriage = 'status: needs triage';
@@ -130,6 +130,11 @@ export class IssueBot {
     if (run.event !== 'push' || !tag) return;
     const release = this.config.releases.find((entry) => entry.workflow === file && tag.startsWith(entry.tagPrefix));
     if (!release) return;
+    // Most people can't install the fix yet. The final release has it too, and closes the issue then.
+    if (isPrerelease(tag)) {
+      this.log(`${tag} is a pre-release, so its issues keep waiting for the final release`);
+      return;
+    }
     // The publish job decides, not the whole run: a channel that failed later doesn't unpublish the package.
     const jobs = await this.github.runJobs(run.id);
     if (jobs.find((job) => job.name === release.publishJob)?.conclusion !== 'success') {

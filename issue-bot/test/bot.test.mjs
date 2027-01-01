@@ -92,6 +92,26 @@ test('from merge to release: the issue closes only when its version is published
   assert.deepEqual(github.labelsOn(16), ['area: library', 'enhancement', 'status: needs triage']);
 });
 
+test('a pre-release closes nothing, and the final release after it does', async () => {
+  const github = new FakeGitHub({
+    issues: [{ number: 16, labels: ['bug', 'area: library', 'status: awaiting release'] }],
+    milestones: [{ number: 4, title: '0.2.0-preview.1', state: 'open' }],
+    tags: { 'v0.2.0-preview.1': ['abc'], 'v0.2.0-rc.1': ['abc'], 'v0.2.0': ['abc'] },
+    jobs: succeeded('nuget'),
+  });
+  github.store.get(16).comments.push({ user: { login: 'github-actions[bot]' }, body: '<!-- issue-bot:fix abc -->' });
+  for (const tag of ['v0.2.0-preview.1', 'v0.2.0-rc.1']) {
+    await bot(github).handle('workflow_run', run(tag));
+    assert.equal(github.store.get(16).state, 'open', tag);
+    assert.deepEqual(github.labelsOn(16), ['area: library', 'bug', 'status: awaiting release']);
+    assert.equal(github.commentsOn(16).length, 1, 'no comment says it is released');
+    assert.equal(github.milestoneList[0].state, 'open');
+  }
+  await bot(github).handle('workflow_run', run('v0.2.0'));
+  assert.equal(github.store.get(16).state, 'closed');
+  assert.match(github.commentsOn(16)[1], /Released in \[v0\.2\.0\]/);
+});
+
 test('nothing closes when the package was not published or the tag lacks the fix', async () => {
   for (const change of [{ jobs: [{ name: 'nuget', conclusion: 'failure' }] }, { jobs: [] }, { tags: { 'v0.2.0': [] } }]) {
     const github = new FakeGitHub({
